@@ -1,0 +1,43 @@
+<view class="page graph-page">
+    <view class="graph-head">
+        <view>
+            <text class="graph-title">知识图谱</text>
+            <text class="graph-sub">点选任意节点，直达相关知识</text>
+        </view>
+        <view class="legend">
+            <view class="legend-item"><view class="legend-dot primary"></view><text>知识节点</text></view>
+            <view class="legend-item"><view class="legend-dot accent"></view><text>AI沉淀</text></view>
+        </view>
+    </view>
+
+    <view class="canvas-wrap">
+        <canvas type="2d" id="graphCanvas" class="graph-canvas" bindtouchend="onCanvasTap"></canvas>
+        <view wx:if="{{empty}}" class="canvas-empty">
+            <text class="emoji">✧</text>
+            <text class="muted">暂无知识节点，先去记录几条知识吧</text>
+        </view>
+    </view>
+
+    <view class="focus-card card" wx:if="{{focus}}">
+        <view class="focus-top">
+            <text class="focus-title">{{focus.title}}</text>
+            <text class="focus-badge" wx:if="{{focus.source === 'ai'}}">AI</text>
+        </view>
+        <text class="muted focus-summary">{{focus.summary}}</text>
+        <view class="related-head">
+            <text class="section-title">直接关联 · {{related.length}}</text>
+        </view>
+        <view wx:if="{{related.length}}" class="related-list">
+            <view class="related-item" wx:for="{{related}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+                <view class="related-dot"></view>
+                <text class="related-title">{{item.title}}</text>
+                <text class="related-score">{{item.scoreText}}</text>
+                <text class="related-arrow">›</text>
+            </view>
+        </view>
+        <view wx:else class="related-empty muted">暂无强关联，继续记录会让图谱生长。</view>
+        <button class="primary-btn focus-btn" data-id="{{focus.id}}" bindtap="goDetail">打开这条知识</button>
+    </view>
+
+    <view class="graph-tip muted">图谱根据标签与内容相似度自动连线，新增知识会自动接入。</view>
+</view>

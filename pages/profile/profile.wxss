@@ -1,0 +1,189 @@
+.profile-hero {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24rpx;
+    background: linear-gradient(135deg, #e9f0ea 0%, #f7f0e6 100%);
+}
+
+.avatar {
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 48rpx;
+    text-align: center;
+    line-height: 100rpx;
+    margin-right: 24rpx;
+    flex-shrink: 0;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-name {
+    display: block;
+    font-size: 32rpx;
+    font-weight: 700;
+    color: var(--primary-deep);
+}
+
+.profile-desc {
+    display: block;
+    font-size: 22rpx;
+    color: #8a938a;
+    margin-top: 6rpx;
+}
+
+.llm-card {
+    margin-bottom: 24rpx;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26rpx;
+}
+
+.status-pill {
+    font-size: 21rpx;
+    color: var(--ink-soft);
+    background: var(--surface-2);
+    border-radius: 999rpx;
+    padding: 4rpx 18rpx;
+}
+
+.status-pill.on {
+    color: var(--primary-deep);
+    background: var(--primary-soft);
+}
+
+.field {
+    margin-bottom: 28rpx;
+}
+
+.field-label {
+    display: block;
+    font-size: 26rpx;
+    font-weight: 600;
+    margin-bottom: 12rpx;
+}
+
+.field-input {
+    width: 100%;
+    height: 88rpx;
+    line-height: 88rpx;
+    background: var(--bg);
+    border: 1rpx solid var(--line);
+    border-radius: 14rpx;
+    padding: 0 22rpx;
+    font-size: 27rpx;
+    color: var(--ink);
+}
+
+.field-note {
+    display: block;
+    font-size: 22rpx;
+    color: var(--ink-soft);
+    margin-top: 10rpx;
+    line-height: 1.6;
+}
+
+.mask-line {
+    display: block;
+    font-size: 23rpx;
+    color: var(--primary-deep);
+    margin-top: 10rpx;
+}
+
+.picker-view {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    border: 1rpx solid var(--line);
+    border-radius: 14rpx;
+    padding: 18rpx 22rpx;
+    font-size: 27rpx;
+}
+
+.picker-arrow {
+    color: var(--primary);
+}
+
+.save-config {
+    width: 100%;
+    margin-top: 8rpx;
+}
+
+.clear-key {
+    width: 100%;
+    margin-top: 18rpx;
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.danger-btn {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: #fdf5f2;
+}
+
+.test-result {
+    margin-top: 22rpx;
+    border-radius: 14rpx;
+    padding: 20rpx 22rpx;
+    font-size: 24rpx;
+    line-height: 1.7;
+}
+
+.test-ok {
+    background: var(--primary-soft);
+    color: var(--primary-deep);
+}
+
+.test-fail {
+    background: #fdf1ee;
+    color: #9a5c4e;
+}
+
+.test-head {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8rpx;
+}
+
+.test-detail {
+    display: block;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.about-card,
+.privacy-card {
+    margin-bottom: 24rpx;
+}
+
+.about-line {
+    display: block;
+    font-size: 25rpx;
+    color: #6f6f66;
+    line-height: 2;
+    margin-top: 6rpx;
+}
+
+.privacy-text {
+    display: block;
+    font-size: 24rpx;
+    color: #6f6f66;
+    line-height: 1.85;
+    margin-top: 14rpx;
+}
+
+.version {
+    text-align: center;
+    padding: 20rpx 0 40rpx;
+    font-size: 22rpx;
+}

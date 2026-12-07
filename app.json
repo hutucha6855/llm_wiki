@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/search/search",
+    "pages/graph/graph",
+    "pages/profile/profile",
+    "pages/note/note",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "智杰",
+    "navigationBarBackgroundColor": "#F7F3EC",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F3EC",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#9A9186",
+    "selectedColor": "#5F7F6C",
+    "backgroundColor": "#FFFDF9",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "知识库"
+      },
+      {
+        "pagePath": "pages/search/search",
+        "text": "问知识"
+      },
+      {
+        "pagePath": "pages/graph/graph",
+        "text": "图谱"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

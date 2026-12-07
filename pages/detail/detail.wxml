@@ -1,0 +1,61 @@
+<view class="page" wx:if="{{note}}">
+    <view class="detail-head">
+        <view class="detail-badges">
+            <text class="badge source-{{note.source}}">{{note.source === 'ai' ? 'AI 沉淀' : '手动记录'}}</text>
+            <text class="badge time-badge">{{timeText}}</text>
+        </view>
+        <text class="detail-title">{{note.title}}</text>
+        <view class="detail-tags">
+            <text class="tag" wx:for="{{note.tags}}" wx:key="*this">#{{item}}</text>
+        </view>
+    </view>
+
+    <view class="card content-card">
+        <text class="content-text">{{note.content}}</text>
+    </view>
+
+    <view class="card links-card" wx:if="{{note.links.length}}">
+        <text class="section-title">外部链接 · {{note.links.length}}</text>
+        <view class="link-item" wx:for="{{note.links}}" wx:key="url" data-url="{{item.url}}" bindtap="openLink">
+            <view class="link-icon">↗</view>
+            <view class="link-body">
+                <text class="link-title">{{item.title}}</text>
+                <text class="link-url">{{item.url}}</text>
+            </view>
+            <text class="link-copy">复制</text>
+        </view>
+    </view>
+
+    <view class="card related-card">
+        <view class="related-head">
+            <text class="section-title">关联知识 · {{related.length}}</text>
+            <text class="muted">点击直达</text>
+        </view>
+        <view wx:if="{{related.length}}" class="related-list">
+            <view class="related-item" wx:for="{{related}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+                <view class="related-node"></view>
+                <view class="related-body">
+                    <text class="related-title">{{item.title}}</text>
+                    <text class="related-summary">{{item.summary}}</text>
+                </view>
+                <text class="related-score">{{item.scoreText}}</text>
+                <text class="related-arrow">›</text>
+            </view>
+        </view>
+        <view wx:else class="related-empty muted">
+            暂无关联。继续记录相似主题的知识，关联会自动出现。
+        </view>
+    </view>
+
+    <view class="detail-actions">
+        <button class="ghost-btn" bindtap="goEdit">编辑</button>
+        <button class="ghost-btn danger-btn" bindtap="handleDelete">删除</button>
+    </view>
+</view>
+
+<view class="page" wx:else>
+    <view class="empty-state">
+        <text class="emoji">🍃</text>
+        <text class="muted">这条知识不存在或已被删除</text>
+    </view>
+</view>

@@ -1,0 +1,84 @@
+<view class="page">
+    <view class="intro">
+        <text class="intro-title">向你的知识提问</text>
+        <text class="intro-sub">系统会先检索知识库中相关的条目，再让 DeepSeek 结合它们作答。</text>
+    </view>
+
+    <view class="ask-card card">
+        <textarea
+            class="question-input"
+            placeholder="例如：怎样让零散的笔记形成可检索的知识网络？"
+            value="{{question}}"
+            bindinput="onInput"
+            maxlength="800"
+            auto-height
+            disabled="{{loading}}"
+        />
+        <view class="ask-meta">
+            <text class="muted">{{contextCount}} 条知识将作为上下文</text>
+            <button class="primary-btn ask-btn" bindtap="handleAsk" disabled="{{loading || !question}}">{{loading ? '思考中…' : '开始检索'}}</button>
+        </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="card thinking-card">
+        <view class="thinking-dots">
+            <view class="dot"></view><view class="dot"></view><view class="dot"></view>
+        </view>
+        <text class="muted">正在翻阅你的知识并组织答案…</text>
+    </view>
+
+    <view wx:if="{{error}}" class="card error-card">
+        <text class="error-icon">!</text>
+        <view class="error-body">
+            <text class="error-title">出了点问题</text>
+            <text class="error-text">{{error}}</text>
+        </view>
+        <button class="ghost-btn error-btn" bindtap="goProfile">去配置</button>
+    </view>
+
+    <view wx:if="{{answer}}" class="answer-block">
+        <view class="card answer-card">
+            <view class="answer-head">
+                <text class="answer-label">✦ 回答</text>
+                <text class="muted">{{model}}</text>
+            </view>
+            <text class="answer-text">{{answer}}</text>
+        </view>
+
+        <view wx:if="{{contextNotes.length}}" class="card source-card">
+            <text class="section-title">参考了这些知识</text>
+            <view class="source-list">
+                <view class="source-item" wx:for="{{contextNotes}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+                    <text class="source-dot">•</text>
+                    <text class="source-title">{{item.title}}</text>
+                    <text class="source-arrow">›</text>
+                </view>
+            </view>
+        </view>
+
+        <view wx:if="{{!saved}}" class="card evolve-card">
+            <text class="evolve-question">这次回答，需要沉淀进你的知识库吗？</text>
+            <text class="muted evolve-hint">确认后会自动总结为一条新知识，并与相关词条建立关联。</text>
+            <view class="evolve-actions">
+                <button class="ghost-btn" bindtap="declineSave" disabled="{{summarizing}}">不用了</button>
+                <button class="primary-btn" bindtap="handleSave" disabled="{{summarizing}}">{{summarizing ? '整理中…' : '沉淀到知识库'}}</button>
+            </view>
+        </view>
+
+        <view wx:if="{{saved}}" class="card saved-card">
+            <text class="saved-icon">✓</text>
+            <view class="saved-body">
+                <text class="saved-title">已沉淀到知识库</text>
+                <text class="muted">《{{savedTitle}}》已关联 {{relatedCount}} 条相关知识</text>
+            </view>
+            <button class="ghost-btn saved-btn" data-id="{{savedId}}" bindtap="goDetail">查看</button>
+        </view>
+    </view>
+
+    <view class="tips card" wx:if="{{!answer && !loading}}">
+        <text class="tips-title">小提示</text>
+        <text class="tips-line">· 问题越具体，回答越贴合你的知识</text>
+        <text class="tips-line">· 回答可一键沉淀，知识库会越来越懂你</text>
+        <text class="tips-line">· 在「我的」中填写自己的 DeepSeek API Key</text>
+    </view>
+</view>

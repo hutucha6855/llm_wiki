@@ -1,0 +1,72 @@
+<view class="page">
+    <view class="hero">
+        <view class="hero-row">
+            <view>
+                <text class="hero-title">智杰</text>
+                <text class="hero-sub">让每一条知识，都能找到彼此</text>
+            </view>
+            <view class="hero-orb" bindtap="goGraph">
+                <text class="orb-icon">✦</text>
+            </view>
+        </view>
+        <view class="stats">
+            <view class="stat-item">
+                <text class="stat-num">{{stats.total}}</text>
+                <text class="stat-label">知识</text>
+            </view>
+            <view class="stat-item">
+                <text class="stat-num">{{stats.tags}}</text>
+                <text class="stat-label">标签</text>
+            </view>
+            <view class="stat-item">
+                <text class="stat-num">{{stats.edges}}</text>
+                <text class="stat-label">关联</text>
+            </view>
+            <view class="stat-item">
+                <text class="stat-num">{{stats.aiCount}}</text>
+                <text class="stat-label">AI沉淀</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="search-bar" bindtap="goSearch">
+        <text class="search-icon">⌕</text>
+        <text class="search-ph">搜索你的知识，或直接向它提问…</text>
+        <text class="search-go">提问</text>
+    </view>
+
+    <view class="section-head">
+        <text class="section-title">最近记录</text>
+        <text class="section-count" wx:if="{{notes.length}}">共 {{notes.length}} 条</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="state-wrap">
+        <view class="spinner"></view>
+        <text class="muted">正在整理知识…</text>
+    </view>
+
+    <view wx:elif="{{notes.length === 0}}" class="empty-state">
+        <text class="emoji">🌱</text>
+        <text class="empty-title">知识花园还是空的</text>
+        <text class="empty-desc">记录第一条知识，或去「问知识」让答案沉淀进来。</text>
+        <button class="primary-btn empty-btn" bindtap="goNote">写下第一条知识</button>
+    </view>
+
+    <view wx:else class="note-list">
+        <view class="note-card card" wx:for="{{notes}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+            <view class="note-top">
+                <text class="note-title">{{item.title}}</text>
+                <text class="note-source" wx:if="{{item.source === 'ai'}}">AI</text>
+            </view>
+            <text class="note-content">{{item.summary}}</text>
+            <view class="note-tags">
+                <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">#{{tag}}</text>
+                <text class="note-time">{{item.timeText}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="fab" bindtap="goNote">
+        <text class="fab-icon">＋</text>
+    </view>
+</view>

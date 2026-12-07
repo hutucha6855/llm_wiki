@@ -1,0 +1,49 @@
+<view class="page">
+    <view class="note-head">
+        <text class="note-head-title">{{isEdit ? '编辑知识' : '记录一条知识'}}</text>
+        <text class="note-head-sub">写下想法、见闻或结论，系统会帮你和已有知识建立关联。</text>
+    </view>
+
+    <view class="card form-card">
+        <view class="field">
+            <text class="field-label">标题</text>
+            <input class="field-input" placeholder="给这条知识起个名字" value="{{title}}" bindinput="onTitle" maxlength="60" />
+        </view>
+
+        <view class="field">
+            <text class="field-label">内容</text>
+            <textarea class="field-textarea" placeholder="记录具体内容、要点或结论…" value="{{content}}" bindinput="onContent" maxlength="3000" auto-height />
+        </view>
+
+        <view class="field">
+            <text class="field-label">标签 <text class="field-hint">（用逗号分隔，便于建立关联）</text></text>
+            <input class="field-input" placeholder="例如：LLM, 知识管理, 方法论" value="{{tagText}}" bindinput="onTags" />
+        </view>
+    </view>
+
+    <view class="card links-card">
+        <view class="links-head">
+            <text class="field-label">外部链接</text>
+            <text class="add-link" bindtap="addLink">＋ 添加</text>
+        </view>
+        <view wx:if="{{links.length === 0}}" class="links-empty muted">还没有外部链接。可以添加文章、网页作为这条知识的来源。</view>
+        <view class="link-row" wx:for="{{links}}" wx:key="index">
+            <input class="link-title-input" placeholder="链接名称" value="{{item.title}}" data-index="{{index}}" bindinput="onLinkTitle" />
+            <input class="link-url-input" placeholder="https://…" value="{{item.url}}" data-index="{{index}}" bindinput="onLinkUrl" />
+            <text class="link-remove" data-index="{{index}}" bindtap="removeLink">✕</text>
+        </view>
+    </view>
+
+    <view wx:if="{{relatedHints.length}}" class="card hint-card">
+        <text class="field-label">可能相关的知识</text>
+        <view class="hint-list">
+            <text class="hint-chip" wx:for="{{relatedHints}}" wx:key="id">#{{item.title}}</text>
+        </view>
+        <text class="muted hint-note">保存后会自动建立关联，可在图谱中查看。</text>
+    </view>
+
+    <view class="actions">
+        <button class="ghost-btn cancel-btn" bindtap="goBack">取消</button>
+        <button class="primary-btn save-btn" bindtap="handleSave" disabled="{{saving}}">{{saving ? '保存中…' : '保存知识'}}</button>
+    </view>
+</view>

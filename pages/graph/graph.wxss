@@ -1,0 +1,167 @@
+.graph-page {
+    padding-bottom: 40rpx;
+}
+
+.graph-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20rpx;
+}
+
+.graph-title {
+    display: block;
+    font-size: 40rpx;
+    font-weight: 700;
+    color: var(--primary-deep);
+}
+
+.graph-sub {
+    display: block;
+    font-size: 23rpx;
+    color: var(--ink-soft);
+    margin-top: 8rpx;
+}
+
+.legend {
+    display: flex;
+    flex-direction: column;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 21rpx;
+    color: var(--ink-soft);
+    margin-bottom: 6rpx;
+}
+
+.legend-dot {
+    width: 16rpx;
+    height: 16rpx;
+    border-radius: 50%;
+    margin-right: 10rpx;
+}
+
+.legend-dot.primary { background: var(--primary); }
+.legend-dot.accent { background: var(--accent); }
+
+.canvas-wrap {
+    position: relative;
+    background: var(--surface);
+    border: 1rpx solid var(--line);
+    border-radius: 24rpx;
+    overflow: hidden;
+    box-shadow: 0 6rpx 24rpx rgba(110, 100, 84, 0.05);
+}
+
+.graph-canvas {
+    width: 100%;
+    height: 620rpx;
+    display: block;
+}
+
+.canvas-empty {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.canvas-empty .emoji {
+    font-size: 64rpx;
+    color: var(--primary);
+    margin-bottom: 12rpx;
+}
+
+.focus-card {
+    margin-top: 24rpx;
+}
+
+.focus-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.focus-title {
+    font-size: 30rpx;
+    font-weight: 600;
+    flex: 1;
+}
+
+.focus-badge {
+    font-size: 20rpx;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 8rpx;
+    padding: 2rpx 12rpx;
+}
+
+.focus-summary {
+    display: block;
+    margin-top: 10rpx;
+    line-height: 1.6;
+}
+
+.related-head {
+    margin-top: 26rpx;
+    padding-top: 20rpx;
+    border-top: 1rpx solid var(--line);
+}
+
+.related-list {
+    margin-top: 8rpx;
+}
+
+.related-item {
+    display: flex;
+    align-items: center;
+    padding: 16rpx 0;
+    border-bottom: 1rpx solid var(--line);
+}
+
+.related-dot {
+    width: 12rpx;
+    height: 12rpx;
+    border-radius: 50%;
+    background: var(--primary);
+    margin-right: 14rpx;
+    flex-shrink: 0;
+}
+
+.related-title {
+    flex: 1;
+    font-size: 26rpx;
+    color: #66665e;
+}
+
+.related-score {
+    font-size: 21rpx;
+    color: #b3b0a6;
+    margin-right: 12rpx;
+}
+
+.related-arrow {
+    font-size: 32rpx;
+    color: var(--primary);
+}
+
+.related-empty {
+    padding: 24rpx 0;
+}
+
+.focus-btn {
+    width: 100%;
+    margin-top: 26rpx;
+}
+
+.graph-tip {
+    text-align: center;
+    margin-top: 24rpx;
+    font-size: 22rpx;
+}

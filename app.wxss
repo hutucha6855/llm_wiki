@@ -1,0 +1,113 @@
+/* 温和舒适的主题：奶油白底、鼠尾草绿主色、暖杏点缀 */
+page {
+    --bg: #f7f4ee;
+    --surface: #fffdf9;
+    --surface-2: #f2ece2;
+    --ink: #4a4a42;
+    --ink-soft: #8b8a80;
+    --line: #e8e1d5;
+    --primary: #7e9b8c;
+    --primary-deep: #5f7f6f;
+    --primary-soft: #e6efe9;
+    --accent: #d9a679;
+    --accent-soft: #f7ecdf;
+    --danger: #c07b6b;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 28rpx;
+    line-height: 1.6;
+}
+
+view, text, input, textarea, button {
+    box-sizing: border-box;
+}
+
+/* 单行 input 必须显式行高，避免继承 page 的 1.6 导致 placeholder / 文字被上下裁切 */
+input {
+    line-height: normal;
+}
+
+button {
+    border-radius: 16rpx;
+    font-size: 28rpx;
+}
+
+.page {
+    padding: 32rpx 28rpx 60rpx;
+    min-height: 100vh;
+}
+
+.card {
+    background: var(--surface);
+    border: 1rpx solid var(--line);
+    border-radius: 24rpx;
+    padding: 28rpx;
+    box-shadow: 0 6rpx 24rpx rgba(110, 100, 84, 0.05);
+}
+
+.section-title {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.muted {
+    color: var(--ink-soft);
+    font-size: 24rpx;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 16rpx;
+    padding: 18rpx 32rpx;
+    font-size: 28rpx;
+    line-height: 1.4;
+}
+
+.primary-btn::after {
+    border: none;
+}
+
+.primary-btn[disabled] {
+    background: #c9d2cc;
+    color: #f7f7f7;
+}
+
+.ghost-btn {
+    background: var(--surface);
+    color: var(--primary-deep);
+    border: 1rpx solid var(--primary);
+    border-radius: 16rpx;
+    padding: 16rpx 28rpx;
+    font-size: 27rpx;
+}
+
+.ghost-btn::after {
+    border: none;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary-deep);
+    border-radius: 999rpx;
+    padding: 6rpx 18rpx;
+    font-size: 22rpx;
+    margin: 0 12rpx 12rpx 0;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 80rpx 32rpx;
+    color: var(--ink-soft);
+}
+
+.empty-state .emoji {
+    font-size: 76rpx;
+    display: block;
+    margin-bottom: 20rpx;
+}

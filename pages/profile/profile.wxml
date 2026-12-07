@@ -1,0 +1,65 @@
+<view class="page">
+    <view class="profile-hero card">
+        <view class="avatar">✦</view>
+        <view class="profile-info">
+            <text class="profile-name">我的知识空间</text>
+            <text class="profile-desc">数据仅保存在本机 · 自我进化的个人知识库</text>
+        </view>
+    </view>
+
+    <view class="card llm-card">
+        <view class="card-head">
+            <text class="section-title">大模型设置</text>
+            <text class="status-pill {{configured ? 'on' : ''}}">{{configured ? '已配置' : '未配置'}}</text>
+        </view>
+
+        <view class="field">
+            <text class="field-label">API Key（DeepSeek）</text>
+            <input class="field-input" type="text" password placeholder="{{configured ? '已保存，留空则不修改' : '请输入 sk- 开头的 API Key'}}" value="{{draftKey}}" bindinput="onKeyInput" confirm-type="done" />
+            <text class="field-note">密钥仅保存在本机，页面不会明文显示。留空保存表示保留原密钥。</text>
+            <text wx:if="{{masked}}" class="mask-line">当前密钥：{{masked}}</text>
+        </view>
+
+        <view class="field">
+            <text class="field-label">模型</text>
+            <picker mode="selector" range="{{models}}" value="{{modelIndex}}" bindchange="onModelChange">
+                <view class="picker-view">
+                    <text>{{model}}</text>
+                    <text class="picker-arrow">▾</text>
+                </view>
+            </picker>
+            <text class="field-note">默认 deepseek-chat，适合日常问答与知识整理。</text>
+        </view>
+
+        <button class="primary-btn save-config" bindtap="saveConfig" disabled="{{saving}}">{{saving ? '保存中…' : '保存设置'}}</button>
+        <button class="ghost-btn clear-key" bindtap="testConnect" disabled="{{testing}}">{{testing ? '正在检测…' : '检测连通性'}}</button>
+        <button wx:if="{{configured}}" class="ghost-btn clear-key" bindtap="clearKey">清除已保存的密钥</button>
+        <button class="ghost-btn clear-key danger-btn" bindtap="clearAllData">清除所有本地数据</button>
+
+        <view wx:if="{{testResult}}" class="test-result {{testOk ? 'test-ok' : 'test-fail'}}">
+            <text class="test-head">{{testOk ? '✓ 连接正常' : '✕ 连接失败'}}</text>
+            <text class="test-detail">{{testResult}}</text>
+        </view>
+    </view>
+
+    <view class="card about-card">
+        <text class="section-title">关于智杰</text>
+        <text class="about-line">· 记录日常知识，支持标签与外部链接</text>
+        <text class="about-line">· 检索答案可一键沉淀，自动建立关联</text>
+        <text class="about-line">· 脑状图谱中点击节点，直达相关知识</text>
+        <text class="about-line">· 默认使用 DeepSeek，密钥由你自行填写</text>
+    </view>
+
+    <view class="card privacy-card">
+        <text class="section-title">隐私与安全说明</text>
+        <text class="privacy-text">1. 本地存储：知识、标签、外部链接与 API Key 均保存在你的设备本地，不上传云端，开发者无法读取。</text>
+        <text class="privacy-text">2. 数据外发范围：仅在你主动提问时，把「你的问题」和「检索到的相关知识点」发送给 DeepSeek 生成回答；沉淀知识时把该问答发送给 DeepSeek 做总结，不会上传整个知识库。除此之外不向任何第三方发送你的数据。</text>
+        <text class="privacy-text">3. 密钥保护：API Key 输入时以密文形式显示，页面不回显完整内容；本地做混淆存储，防止明文被直接翻看。请妥善保管，避免泄露给他人。</text>
+        <text class="privacy-text">4. 权限声明：本小程序不申请位置、相册、通讯录、麦克风等任何敏感权限，也不收集你的微信昵称与头像。</text>
+        <text class="privacy-text">5. 数据删除：你可以在本页点击「清除所有本地数据」彻底删除本机全部知识、关联与密钥；卸载小程序同样会清除这些数据。</text>
+        <text class="privacy-text">6. 外部链接：由你自行填写，点击仅复制到剪贴板，由你在浏览器自行打开；小程序不打开、不校验其内容。</text>
+        <text class="privacy-text">7. 关于 DeepSeek：依据其开放平台隐私政策，经 API 提交的输入与输出在加密、去标识化后可能用于模型训练与改进（另有书面约定除外）。请勿在知识库中记录身份证号、密码、银行卡、他人隐私或商业机密等敏感信息。</text>
+    </view>
+
+    <view class="version muted">智杰 · v{{version}}</view>
+</view>
